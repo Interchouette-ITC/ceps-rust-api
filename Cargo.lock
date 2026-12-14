@@ -427,7 +427,7 @@ dependencies = [
 [[package]]
 name = "casper-rust-wasm-sdk"
 version = "2.2.2"
-source = "git+https://github.com/casper-ecosystem/casper-rust-wasm-sdk?branch=dev#700b941a1934fa955ea023d523da32612403c5e5"
+source = "git+https://github.com/casper-ecosystem/casper-rust-wasm-sdk?branch=dev#bef6e826604e2e4bfee941a44e25438c12698bba"
 dependencies = [
  "async-trait",
  "base16",
@@ -505,7 +505,7 @@ dependencies = [
 [[package]]
 name = "ceps-client"
 version = "1.0.1"
-source = "git+https://github.com/Interchouette-ITC/ceps-rust-ts-client?branch=dev#3600e6306c020438f91a2402b56978edb17969eb"
+source = "git+https://github.com/Interchouette-ITC/ceps-rust-ts-client?branch=dev#46f6df3864b12cb124d9364a6c6fc876279e19ad"
 dependencies = [
  "base64 0.23.1",
  "blake2 0.11.0",
