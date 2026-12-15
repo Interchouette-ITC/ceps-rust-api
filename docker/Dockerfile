@@ -18,6 +18,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /workspace
 
 COPY ceps-rust-api/Cargo.toml ceps-rust-api/Cargo.lock ceps-rust-api/LICENSE ceps-rust-api/README.md ./ceps-rust-api/
+COPY ceps-rust-api/.cargo/config.toml ./ceps-rust-api/.cargo/config.toml
 COPY ceps-rust-api/crates/ceps-api/Cargo.toml ./ceps-rust-api/crates/ceps-api/Cargo.toml
 COPY ceps-rust-ts-client ./ceps-rust-ts-client
 COPY rustSDK ./rustSDK
