@@ -1,6 +1,6 @@
 # ceps-rust-api-mcp
 
-Rust **rmcp** server (`ceps-rust-api-mcp` **v1.0.0**) to drive Make/Docker lifecycle and call the HTTP API from Cursor.
+Rust **rmcp** server (`ceps-rust-api-mcp` **v1.0.3**) to drive Make/Docker lifecycle and call the HTTP API from Cursor.
 
 This is a **separate Cargo package** under `mcp/` - it does **not** link the API library. Lifecycle shells out to `make`/`docker`; API tools use `reqwest`.
 
@@ -15,7 +15,7 @@ Tool names use the `ceps_api_*` prefix (distinct from `ceps-client-mcp` `ceps18_
 | **HTTP (Docker)** | `make mcp-http`     | Hub/local image on **4790** → `http://127.0.0.1:4790/mcp` |
 
 ```bash
-docker pull interchouette/ceps-rust-api-mcp:1.0.0
+docker pull interchouette/ceps-rust-api-mcp:1.0.3
 make mcp-http           # pull-first sidecar (sets CEPS_HOST_ROOT)
 make mcp-http-stop
 make mcp-docker-build   # local image if needed

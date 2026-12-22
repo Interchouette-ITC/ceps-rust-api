@@ -32,7 +32,7 @@ jobs:
         with:
           repository: casper-ecosystem/casper-rust-wasm-sdk
           path: rustSDK
-          ref: dev
+          ref: 2.2.4
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy, llvm-tools-preview
@@ -93,7 +93,7 @@ jobs:
         with:
           repository: casper-ecosystem/casper-rust-wasm-sdk
           path: rustSDK
-          ref: dev
+          ref: 2.2.4
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
@@ -147,7 +147,7 @@ jobs:
         with:
           repository: casper-ecosystem/casper-rust-wasm-sdk
           path: rustSDK
-          ref: dev
+          ref: 2.2.4
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
