@@ -29,8 +29,11 @@ RUN mkdir -p crates/ceps-api/src \
   && echo 'fn main() {}' > crates/ceps-api/src/main.rs \
   && echo '' > crates/ceps-api/src/lib.rs
 
-RUN cargo build --release -p ceps-rust-api --features "${FEATURES}" || true
+# Empty stubs do not reference crate dependencies. Allow that lint only here.
+RUN printf '\n[lints.cargo]\nunused_dependencies = "allow"\n' >> crates/ceps-api/Cargo.toml \
+  && cargo build --release -p ceps-rust-api --features "${FEATURES}" || true
 
+COPY ceps-rust-api/crates/ceps-api/Cargo.toml crates/ceps-api/Cargo.toml
 RUN rm -rf crates/ceps-api/src
 COPY ceps-rust-api/crates/ceps-api/src crates/ceps-api/src
 
