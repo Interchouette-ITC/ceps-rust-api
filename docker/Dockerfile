@@ -25,30 +25,15 @@ COPY rustSDK ./rustSDK
 
 WORKDIR /workspace/ceps-rust-api
 
-# Empty stubs make Cargo warn that every crate dependency is unused.
-# Reference the real dependency set so the cache build stays quiet.
 RUN mkdir -p crates/ceps-api/src \
-  && printf '%s\n' \
-    'use actix_cors as _;' \
-    'use actix_web as _;' \
-    'use ceps_client as _;' \
-    'use dotenvy as _;' \
-    'use parking_lot as _;' \
-    'use reqwest as _;' \
-    'use serde as _;' \
-    'use serde_json as _;' \
-    'use thiserror as _;' \
-    'use tokio as _;' \
-    'use tracing as _;' \
-    'use tracing_subscriber as _;' \
-    'use utoipa as _;' \
-    '#[cfg(feature = "swagger-ui")]' \
-    'use utoipa_swagger_ui as _;' \
-    > crates/ceps-api/src/lib.rs \
-  && echo 'fn main() {}' > crates/ceps-api/src/main.rs
+  && echo 'fn main() {}' > crates/ceps-api/src/main.rs \
+  && echo '' > crates/ceps-api/src/lib.rs
 
-RUN cargo build --release -p ceps-rust-api --features "${FEATURES}" || true
+# Empty stubs do not reference crate dependencies. Allow that lint only here.
+RUN printf '\n[lints.cargo]\nunused_dependencies = "allow"\n' >> crates/ceps-api/Cargo.toml \
+  && cargo build --release -p ceps-rust-api --features "${FEATURES}" || true
 
+COPY ceps-rust-api/crates/ceps-api/Cargo.toml crates/ceps-api/Cargo.toml
 RUN rm -rf crates/ceps-api/src
 COPY ceps-rust-api/crates/ceps-api/src crates/ceps-api/src
 
