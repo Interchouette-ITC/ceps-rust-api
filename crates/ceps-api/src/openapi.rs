@@ -59,7 +59,7 @@ use utoipa::OpenApi;
     info(
         title = "ceps-rust-api",
         description = "Casper CEP HTTP API. Mutates take typed query parameters (submit/wait/signer/payment_amount plus operation fields). Selected JSON bodies only for nested CEP data (e.g. token metadata). Optional local or KMS put signing.",
-        version = "1.0.0"
+        version = env!("CARGO_PKG_VERSION")
     )
 )]
 pub struct ApiDoc;

@@ -1,18 +1,18 @@
 # MCP for agents
 
-Rust binary `ceps-rust-api-mcp` **v1.0.0** (rmcp), dual transport (stdio / Streamable HTTP).
+Rust binary `ceps-rust-api-mcp` **v1.0.3** (rmcp), dual transport (stdio / Streamable HTTP).
 
 **Separate package:** lives in [`mcp/`](../mcp/) - **no dependency** on the `ceps-rust-api` library crate. Lifecycle uses Make/Docker; product tools call the HTTP API on `:8080`.
 
 Tool names use the `ceps_api_*` prefix so they do not collide with `ceps-client-mcp` (`ceps18_*`, …).
 
-Published image: [`interchouette/ceps-rust-api-mcp`](https://hub.docker.com/r/interchouette/ceps-rust-api-mcp) (`:1.0.0`, `:latest`, `:dev`).
+Published image: [`interchouette/ceps-rust-api-mcp`](https://hub.docker.com/r/interchouette/ceps-rust-api-mcp) (`:1.0.3`, `:latest`, `:dev`).
 
 ## Run without compiling
 
 ```bash
 # MCP HTTP sidecar (needs Docker socket + this repo mounted as workspace)
-docker pull interchouette/ceps-rust-api-mcp:1.0.0
+docker pull interchouette/ceps-rust-api-mcp:1.0.3
 docker run --rm -d --name ceps-rust-api-mcp \
   -p 4790:4790 \
   -v /var/run/docker.sock:/var/run/docker.sock \
@@ -21,7 +21,7 @@ docker run --rm -d --name ceps-rust-api-mcp \
   -e CEPS_API_ROOT=/workspace \
   -e CEPS_HOST_ROOT="$PWD" \
   -e CEPS_API_URL=http://host.docker.internal:8080 \
-  interchouette/ceps-rust-api-mcp:1.0.0
+  interchouette/ceps-rust-api-mcp:1.0.3
 ```
 
 `CEPS_HOST_ROOT` is **required** in the MCP container: absolute host clone path (never `/workspace`, never `/`). Lifecycle **start** tools refuse without it.
@@ -47,7 +47,7 @@ Example Cursor config: [`mcp/mcp.json.example`](../mcp/mcp.json.example). Produc
 | Command                                                | Effect                                                |
 | ------------------------------------------------------ | ----------------------------------------------------- |
 | `make mcp-build`                                       | Host release-build MCP binary                         |
-| `make mcp-docker-build`                                | Build `ceps-rust-api-mcp:1.0.0` (+ `:latest`)         |
+| `make mcp-docker-build`                                | Build `ceps-rust-api-mcp:1.0.3` (+ `:latest`)         |
 | `make mcp-docker-build-dev`                            | Build `:dev` (Hub + GHCR tags)                        |
 | `make mcp-http`                                        | Pull Hub image (or build) + start sidecar on **4790** |
 | `make mcp-http-stop`                                   | Stop MCP sidecar                                      |

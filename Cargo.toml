@@ -4,7 +4,7 @@ default-members = ["crates/ceps-api"]
 resolver = "2"
 
 [workspace.package]
-version = "1.0.2"
+version = "1.0.3"
 edition = "2021"
 authors = ["Interchouette <contact@interchouette.net>"]
 description = "HTTP API for Casper CEP-18, CEP-78, CEP-85, and CEP-95 (optional local or KMS signing)."
@@ -36,8 +36,8 @@ ceps-client = { git = "https://github.com/Interchouette-ITC/ceps-rust-ts-client"
 
 
 [patch.crates-io]
-casper-client = { version = "5", git = "https://github.com/casper-ecosystem/casper-client-rs", branch = "dev" }
-casper-types = { git = "https://github.com/casper-network/casper-node", tag = "v2.2.2" }
+casper-client = { version = "5", git = "https://github.com/gRoussac/casper-client-rs", branch = "v2.2.4" }
+casper-types = { git = "https://github.com/casper-network/casper-node", tag = "v2.2.4" }
 
 [profile.release]
 codegen-units = 1
