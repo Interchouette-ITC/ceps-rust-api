@@ -548,7 +548,7 @@ dependencies = [
 [[package]]
 name = "ceps-client"
 version = "1.0.2"
-source = "git+https://github.com/Interchouette-ITC/ceps-rust-ts-client?branch=dev#5a41014804ee6111b00de5e8a5c5f778c4664911"
+source = "git+https://github.com/Interchouette-ITC/ceps-rust-ts-client?branch=dev#49a200882effe6639f9dac960b319e7eb6d881ac"
 dependencies = [
  "base64 0.23.1",
  "blake2 0.11.0",
